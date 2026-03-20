@@ -1,0 +1,37 @@
+[package]
+name = "plugin-git-ops"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+authors = ["Pulse Contributors"]
+repository = "https://github.com/Jack-R-Hong/pulse"
+description = "Git operations plugin — commit, push, branch, PR creation for auto-dev workflows"
+
+[lib]
+name = "plugin_git_ops"
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "plugin-git-ops"
+path = "src/main.rs"
+
+[dependencies]
+pulse-plugin-sdk = { path = "../../pulse/crates/pulse-plugin-sdk" }
+async-trait = "0.1"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2"
+tokio = { version = "1.40", features = ["process", "time", "io-util", "sync", "rt-multi-thread"] }
+tracing = "0.1"
+
+[target.'cfg(unix)'.dependencies]
+nix = { version = "0.29", features = ["signal"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wit-bindgen = "0.53"
+
+[dev-dependencies]
+tokio = { version = "1.40", features = ["macros", "rt-multi-thread"] }
+tempfile = "3"
